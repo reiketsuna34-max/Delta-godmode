@@ -1,0 +1,16 @@
+-- Script: Makes the player restore full health every time they take damage
+
+game.Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+
+        local maxHealth = humanoid.MaxHealth
+
+        -- Track health changes
+        humanoid.HealthChanged:Connect(function(newHealth)
+            if newHealth < humanoid.MaxHealth then
+                humanoid.Health = maxHealth
+            end
+        end)
+    end)
+end)
